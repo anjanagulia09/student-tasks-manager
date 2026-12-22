@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Student Task Manager</h1>
+    <p class="subtitle">Keep track of assignments, exams and project work.</p>
+
+    <form id="task-form" class="task-form" novalidate>
+      <label for="task-input" class="visually-hidden">Task</label>
+      <input id="task-input" type="text" maxlength="100" placeholder="What do you need to finish?" autocomplete="off">
+
+      <label for="due-input" class="visually-hidden">Due date (optional)</label>
+      <input id="due-input" type="date">
+
+      <button type="submit" class="add-button">Add task</button>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+
+    <div class="toolbar">
+      <p id="counter" class="counter" aria-live="polite"></p>
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="pending" aria-pressed="false">Pending</button>
+        <button type="button" class="filter" data-filter="done" aria-pressed="false">Completed</button>
+      </div>
+    </div>
+
+    <ul id="task-list" class="task-list"></ul>
+    <p id="empty-message" class="empty"></p>
+
+    <button type="button" id="clear-completed" class="text-button">Clear completed tasks</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
